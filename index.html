@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="A beautiful standby dashboard with clock, calendar, pomodoro timer, and games">
+    <title>Standby Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+</head>
+<body>
+    <!-- Burn-in Protection Overlay -->
+    <div class="burn-in-overlay" id="burnInOverlay"></div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard" id="dashboard">
+        
+        <!-- TOP-LEFT: Clock & Date -->
+        <section class="quadrant clock-quadrant" id="clockQuadrant">
+            <div class="clock-container">
+                <time class="digital-clock" id="digitalClock">00:00:00</time>
+                <div class="date-container">
+                    <span class="date-text" id="dateText">Loading...</span>
+                    <span class="day-text" id="dayText"></span>
+                </div>
+            </div>
+            <div class="clock-decorations">
+                <div class="clock-ring"></div>
+                <div class="clock-pulse"></div>
+            </div>
+        </section>
+
+        <!-- TOP-RIGHT: Calendar Module -->
+        <section class="quadrant calendar-quadrant" id="calendarQuadrant">
+            <div class="calendar-container">
+                <!-- Calendar Header -->
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" id="prevMonth" title="Previous Month">
+                        <span>◀</span>
+                    </button>
+                    <div class="calendar-title">
+                        <span class="calendar-month" id="calendarMonth">January</span>
+                        <span class="calendar-year" id="calendarYear">2024</span>
+                    </div>
+                    <button class="calendar-nav-btn" id="nextMonth" title="Next Month">
+                        <span>▶</span>
+                    </button>
+                </div>
+
+                <!-- Today Button -->
+                <button class="today-btn" id="todayBtn">Today</button>
+
+                <!-- Weekday Headers -->
+                <div class="calendar-weekdays">
+                    <span>Sun</span>
+                    <span>Mon</span>
+                    <span>Tue</span>
+                    <span>Wed</span>
+                    <span>Thu</span>
+                    <span>Fri</span>
+                    <span>Sat</span>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Days will be rendered here -->
+                </div>
+
+                
+            </div>
+        </section>
+
+        <!-- BOTTOM-LEFT: Pomodoro Timer -->
+        <section class="quadrant pomodoro-quadrant" id="pomodoroQuadrant">
+            <div class="pomodoro-container">
+                <!-- Session Counter -->
+                <div class="session-display">
+                    <div class="session-icon">🍅</div>
+                    <div class="session-info">
+                        <span class="session-count" id="sessionCount">0</span>
+                        <span class="session-label">Sessions Completed</span>
+                    </div>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="timer-container">
+                    <div class="timer-ring">
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="54"/>
+                            <circle class="progress-ring-fill" id="progressRing" cx="60" cy="60" r="54"/>
+                        </svg>
+                        <div class="timer-display">
+                            <span class="timer-time" id="timerDisplay">25:00</span>
+                            <span class="timer-label" id="timerLabel">Focus Time</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Controls -->
+                <div class="timer-controls">
+                    <button class="control-btn" id="startPauseBtn">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">Start</span>
+                    </button>
+                    <button class="control-btn" id="resetBtn">
+                        <span class="btn-icon">↺</span>
+                        <span class="btn-text">Reset</span>
+                    </button>
+                    <button class="control-btn" id="skipBtn">
+                        <span class="btn-icon">⏭</span>
+                        <span class="btn-text">Skip</span>
+                    </button>
+                </div>
+
+                <!-- Stats -->
+                <div class="pomodoro-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">🎯 Today</span>
+                        <span class="stat-value" id="todayCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">📊 Total</span>
+                        <span class="stat-value" id="totalCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">⏱️ Hours</span>
+                        <span class="stat-value" id="totalHours">0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM-RIGHT: Locked Door & Snake Game -->
+        <section class="quadrant game-quadrant" id="gameQuadrant">
+            <div class="game-container">
+                <!-- Locked Door -->
+                <div class="locked-door-container" id="lockedDoorContainer">
+                    <div class="door-frame">
+                        <div class="door" id="door">
+                            <div class="door-panel top-left"></div>
+                            <div class="door-panel top-right"></div>
+                            <div class="door-panel bottom-left"></div>
+                            <div class="door-panel bottom-right"></div>
+                            <div class="door-handle">
+                                <div class="handle-plate"></div>
+                                <div class="handle-knob"></div>
+                            </div>
+                            <div class="keyhole" id="keyhole">
+                                <div class="keyhole-top"></div>
+                                <div class="keyhole-bottom"></div>
+                            </div>
+                            <div class="lock-chains" id="lockChains">
+                                <div class="chain"></div>
+                                <div class="chain"></div>
+                                <div class="padlock">🔒</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="lock-message" id="lockMessage">Complete a Pomodoro to unlock!</p>
+                </div>
+
+                <!-- Magic Key (appears on Pomodoro completion) -->
+                <div class="magic-key" id="magicKey">
+                    <span class="key-emoji">🗝️</span>
+                    <div class="key-glow"></div>
+                    <div class="key-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                    </div>
+                </div>
+
+                <!-- Snake Game Canvas -->
+                <div class="snake-game-wrapper" id="snakeGameWrapper" style="display:none;">
+                    <canvas id="snakeCanvas"></canvas>
+                    <div class="game-ui">
+                        <div class="game-score">Score: <span id="snakeScore">0</span></div>
+                        <div class="game-high-score">Best: <span id="snakeHighScore">0</span></div>
+                    </div>
+                    <div class="game-controls-mobile">
+                        <button class="mobile-control" data-dir="up">▲</button>
+                        <div class="mobile-control-row">
+                            <button class="mobile-control" data-dir="left">◀</button>
+                            <button class="mobile-control" data-dir="down">▼</button>
+                            <button class="mobile-control" data-dir="right">▶</button>
+                        </div>
+                    </div>
+                    <div class="game-overlay" id="gameOverlay">
+                        <h3 id="gameOverTitle">Snake Game</h3>
+                        <p id="gameOverMessage">Use arrow keys or WASD to move</p>
+                        <button class="btn btn-primary" id="startGameBtn">Start Game</button>
+                        <button class="btn btn-secondary" id="lockDoorBtn">Lock Door</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Settings Button -->
+    <button class="settings-trigger" id="settingsTrigger" title="Settings">
+        <span class="gear-icon">⚙️</span>
+    </button>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="settingsModal">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Theme Section -->
+                <div class="settings-section">
+                    <h3>🎨 Theme</h3>
+                    <div class="setting-row">
+                        <label for="primaryColor">Primary Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="primaryColor" value="#00ff88">
+                            <span class="color-value" id="primaryColorValue">#00ff88</span>
+                        </div>
+                    </div>
+                    <div class="setting-row">
+                        <label for="accentColor">Accent Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="accentColor" value="#ff6b6b">
+                            <span class="color-value" id="accentColorValue">#ff6b6b</span>
+                        </div>
+                    </div>
+                    <div class="theme-presets">
+                        <button class="preset-btn" data-primary="#00ff88" data-accent="#ff6b6b">Neon</button>
+                        <button class="preset-btn" data-primary="#4fc3f7" data-accent="#ff8a65">Ocean</button>
+                        <button class="preset-btn" data-primary="#ba68c8" data-accent="#4db6ac">Twilight</button>
+                        <button class="preset-btn" data-primary="#ffd54f" data-accent="#7986cb">Sunset</button>
+                        <button class="preset-btn" data-primary="#81c784" data-accent="#e57373">Forest</button>
+                        <button class="preset-btn" data-primary="#f48fb1" data-accent="#80deea">Candy</button>
+                    </div>
+                </div>
+
+                <!-- Display Section -->
+                <div class="settings-section">
+                    <h3>🖥️ Display</h3>
+                    <div class="setting-row toggle-row">
+                        <label for="burnInToggle">OLED Burn-In Protection</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="burnInToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <p class="setting-hint">Adds a semi-transparent grid overlay to prevent OLED screen burn-in</p>
+                    
+                    <div class="setting-row toggle-row">
+                        <label for="wakeLockToggle">Keep Screen Awake</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="wakeLockToggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-row toggle-row">
+                        <label for="weekStartMonday">Week Starts on Monday</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="weekStartMonday">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Data Section -->
+                <div class="settings-section">
+                    <h3>📊 Data</h3>
+                    <div class="data-stats">
+                        <p>Total Pomodoros: <strong id="totalPomodoros">0</strong></p>
+                        <p>Total Focus Hours: <strong id="totalFocusHours">0</strong></p>
+                        <p>Snake High Score: <strong id="settingsHighScore">0</strong></p>
+                    </div>
+                    <div class="data-actions">
+                        <button class="btn btn-danger" id="resetDataBtn">Reset All Data</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="saveSettingsBtn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio for notifications -->
+    <audio id="timerCompleteSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2FgoF2cHd9g4WDfnZ0eX+Cg4F8dnh9gYOCfnd3e4CCgoB5eHt/goKAe3h6f4GCgHx4en+BgYB9eXl+gYGAfXl5foGBf316eX6AgX99enl+gIF/fXp5foCAf356eX6AgH9+enl+f4B/f3p5fn9/f396eX5/f39/e3l+f39/f3t5fn9/f397eX5/f39/e3l+f39/f3t5fn9/f397eX5/f35/e3l+f39+f3t6fn9/fn9/e3p+f35+f397en5/fn5/f3t6fn9+fn9/e3p+f35+f397en5/fn5/f3t6fn9+fn9/e3p+f35+f397en5/fn5/f3t6fn5+fn9/e3p+fn5+f397en5+fn5/f3t6fn5+fn9/e3p+fn5+f397en5+fn5/f3t6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn5+f398en5+fn5/f3x6fn5+fn9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX9/fHp+fn59f398en5+fn1/f3x6fn5+fX8=" type="audio/wav">
+    </audio>
+
+    <script src="./script.js"></script>
+</body>
+</html>
